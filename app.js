@@ -34,34 +34,32 @@ if(dialog){
 }
 document.querySelector('#year').textContent=new Date().getFullYear();
 
-// Home hero slideshow. Decode every slide before exposing it; keep the current image visible on failure.
+// Hero slideshow (home and shop). It has no on-screen controls: it advances on its own, holds while
+// keyboard focus is inside it, waits while off screen or in a background tab, and stays still for
+// people who prefer reduced motion. Each slide is decoded before it is shown.
 (()=>{
  const hero=document.querySelector('.campaign-hero');
  if(!hero)return;
  const slides=[...hero.querySelectorAll('.hero-slide')];
- const choices=[...hero.querySelectorAll('.slide-choice')];
- const pause=hero.querySelector('.carousel-pause');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let current=0,timer=null,paused=reduced.matches,visible=true,request=0;
+ let current=0,timer=null,held=false,visible=true,request=0;
  const ready=slides.map(slide=>{
   const img=slide.querySelector('img');
   return (img.decode?img.decode():new Promise((resolve,reject)=>{if(img.complete){img.naturalWidth?resolve():reject()}else{img.onload=resolve;img.onerror=reject}})).then(()=>true,()=>false);
  });
  const stop=()=>{clearTimeout(timer);timer=null};
- const schedule=()=>{stop();if(!paused&&!document.hidden&&visible)timer=setTimeout(()=>show((current+1)%slides.length),6500)};
- const updatePause=()=>{pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pause.querySelector('span').textContent=paused?'▶':'Ⅱ'};
+ const schedule=()=>{stop();if(!reduced.matches&&!held&&!document.hidden&&visible)timer=setTimeout(()=>show((current+1)%slides.length),6500)};
  async function show(index){
   stop();const token=++request;
   if(!await ready[index]||token!==request){if(token===request)schedule();return}
   slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===index);slide.setAttribute('aria-hidden',String(i!==index))});
-  choices.forEach((button,i)=>{button.classList.toggle('is-active',i===index);button.setAttribute('aria-pressed',String(i===index))});
   current=index;schedule();
  }
- choices.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
- pause.addEventListener('click',()=>{paused=!paused;updatePause();schedule()});
- hero.addEventListener('focusin',event=>{if(event.target!==pause){paused=true;updatePause();stop()}});
+ // Hold only for keyboard focus, so a mouse click on the hero button doesn't freeze the slideshow.
+ hero.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible')){held=true;stop()}});
+ hero.addEventListener('focusout',event=>{if(!hero.contains(event.relatedTarget)){held=false;schedule()}});
  document.addEventListener('visibilitychange',schedule);
- reduced.addEventListener('change',()=>{paused=reduced.matches;updatePause();schedule()});
+ reduced.addEventListener('change',schedule);
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.15}).observe(hero);
- updatePause();schedule();
+ schedule();
 })();
