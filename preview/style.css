@@ -83,6 +83,13 @@ nav a[aria-current="page"]{color:var(--yellow)}
  .mindset-caption{padding:18px 20px 20px}
 }
 
+/* Sticky nav bar: it stays at the top while the page scrolls under it, and sits back in place at the top.
+   A soft shadow appears once the page has scrolled (app.js adds .is-scrolled). Links to sections such as
+   #collection stop just below the bar instead of hiding under it. */
+header{position:sticky;top:0;z-index:40;transition:box-shadow .3s,border-color .3s}
+header.is-scrolled{box-shadow:0 10px 30px #0000008c;border-bottom-color:#ffffff24}
+html{scroll-padding-top:calc(var(--nav-h) + 12px)}
+
 /* WhatsApp chat button, fixed on every page */
 .whatsapp-float{position:fixed;z-index:50;right:24px;bottom:24px;bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 6px 20px #0006;transition:transform .2s,box-shadow .2s}
 .whatsapp-float svg{width:30px;height:30px}

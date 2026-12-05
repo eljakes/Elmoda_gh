@@ -5,6 +5,11 @@ const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
 menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 
+// Sticky nav bar: a soft shadow once the page has scrolled, none at the very top
+const header=document.querySelector('header');
+const markScrolled=()=>header.classList.toggle('is-scrolled',window.scrollY>4);
+window.addEventListener('scroll',markScrolled,{passive:true});markScrolled();
+
 // Filters. A card can sit in several categories, e.g. data-category="women sets".
 const looks=[...document.querySelectorAll('.look')];
 const count=document.querySelector('#shop-count');
