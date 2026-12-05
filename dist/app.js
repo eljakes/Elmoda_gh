@@ -1,8 +1,43 @@
-const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});document.querySelectorAll('.look').forEach(card=>card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter)}));const dialog=document.querySelector('dialog');document.querySelectorAll('.look').forEach(card=>card.addEventListener('click',()=>{document.querySelector('#detail-title').textContent=card.dataset.title;document.querySelector('#detail-description').textContent=card.dataset.description;const img=document.querySelector('#detail-image');img.src='assets/'+card.dataset.image;img.alt=card.querySelector('img').alt;dialog.setAttribute('aria-labelledby','detail-title');dialog.showModal();document.body.classList.add('modal-open')}));document.querySelector('.close').addEventListener('click',()=>dialog.close());document.querySelector('#detail-visit').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});document.querySelector('#year').textContent=new Date().getFullYear();
+// Shared by the home page (index.html) and the shop page (shop.html).
 
-// Decode every slide before exposing it; keep the current image visible on failure.
+// Mobile menu
+const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+
+// Filters. A card can sit in several categories, e.g. data-category="women sets".
+const looks=[...document.querySelectorAll('.look')];
+const count=document.querySelector('#shop-count');
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+ const filter=button.dataset.filter;
+ document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
+ let shown=0;
+ looks.forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.category.split(' ').includes(filter);if(!card.hidden)shown++});
+ if(count)count.textContent=filter==='all'?`Showing all ${looks.length} pieces`:`Showing ${shown} of ${looks.length} pieces`;
+}));
+
+// Look / item detail dialog
+const dialog=document.querySelector('#look-dialog');
+if(dialog){
+ const title=dialog.querySelector('#detail-title'),desc=dialog.querySelector('#detail-description'),label=dialog.querySelector('#detail-label'),img=dialog.querySelector('#detail-image');
+ looks.forEach(card=>card.addEventListener('click',()=>{
+  title.textContent=card.dataset.title;
+  if(desc)desc.textContent=card.dataset.description||'';
+  if(label&&card.dataset.label)label.textContent=card.dataset.label;
+  img.src='assets/'+card.dataset.image;img.alt=card.querySelector('img').alt;
+  dialog.setAttribute('aria-labelledby','detail-title');dialog.showModal();document.body.classList.add('modal-open');
+ }));
+ dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+ dialog.querySelector('#detail-visit').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+}
+document.querySelector('#year').textContent=new Date().getFullYear();
+
+// Home hero slideshow. Decode every slide before exposing it; keep the current image visible on failure.
 (()=>{
  const hero=document.querySelector('.campaign-hero');
+ if(!hero)return;
  const slides=[...hero.querySelectorAll('.hero-slide')];
  const choices=[...hero.querySelectorAll('.slide-choice')];
  const pause=hero.querySelector('.carousel-pause');
