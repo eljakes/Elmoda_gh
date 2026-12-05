@@ -2,8 +2,14 @@
 
 // Mobile menu
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+// Open: the ☰ icon turns into an ✕ and the label reads "Close". It closes from the button, a link,
+// a tap anywhere outside the bar, or the Esc key.
+const menuLabel=menu.querySelector('.menu-label');
+const setMenu=open=>{menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);if(menuLabel)menuLabel.textContent=open?'Close':'Menu'};
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('header'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
 
 // Sticky nav bar: a soft shadow once the page has scrolled, none at the very top
 const header=document.querySelector('header');

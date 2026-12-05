@@ -179,3 +179,37 @@ nav a:not(.visit){padding:13px 0}
  .campaign-copy .intro{font-size:13px;line-height:1.5;margin-bottom:14px}
  .campaign-copy .button{min-height:44px;padding:12px 20px}
 }
+/* Phone menu button: three lines that turn into an X while the menu is open (label switches Menu/Close in app.js) */
+.menu{align-items:center}
+.menu-icon{position:relative;display:block;width:20px;height:2px;background:currentColor;border-radius:1px;transition:background-color .2s}
+.menu-icon::before,.menu-icon::after{content:'';position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:1px;transition:transform .25s ease,top .25s ease}
+.menu-icon::before{top:-6px}
+.menu-icon::after{top:6px}
+.menu[aria-expanded="true"] .menu-icon{background-color:transparent}
+.menu[aria-expanded="true"] .menu-icon::before{top:0;transform:rotate(45deg)}
+.menu[aria-expanded="true"] .menu-icon::after{top:0;transform:rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.menu-icon,.menu-icon::before,.menu-icon::after{transition:none}}
+
+/* Hero on phones held upright: the wide photos sit in the top part of the screen and fade into black,
+   with the headline, text and button below. Far more of each photo fits than a full-screen crop, and the
+   words no longer cover the people. Each slide can aim its crop with --x-m (set in the HTML). */
+@media(max-width:600px) and (orientation:portrait){
+ .campaign-hero{display:flex;flex-direction:column;height:auto;min-height:460px;min-height:calc(100svh - var(--nav-h));max-height:none;background:#0b0b0b}
+ .campaign-hero .hero-slides{position:relative;inset:auto;flex:1 1 auto;min-height:250px}
+ .campaign-hero .hero-slides::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:42%;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0b0b0b00 0%,#0b0b0b99 45%,#0b0b0b 100%)}
+ .campaign-hero .hero-slide img,.shop-hero .hero-slide img{object-position:var(--x-m,70%) 20%}
+ .campaign-hero .hero-shade{display:none}
+ .campaign-hero .campaign-copy{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;flex:none;margin:-58px 6% 0}
+ .campaign-hero .campaign-copy .intro{text-shadow:none}
+ .campaign-hero .campaign-bottom{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex:none;margin:26px 6% 24px}
+}
+/* Short phones (iPhone SE and similar): a slightly smaller photo so the headline and button fit the first screen;
+   on the very shortest the location line is dropped (it is also in "Find us" and the map section) */
+@media(max-width:600px) and (orientation:portrait) and (max-height:700px){
+ .campaign-hero .hero-slides{min-height:200px}
+ .campaign-hero .campaign-bottom{margin:18px 6% 18px}
+}
+@media(max-width:600px) and (orientation:portrait) and (max-height:620px){
+ .campaign-hero .campaign-bottom{display:none}
+ .campaign-hero .campaign-copy{margin-bottom:22px}
+}
