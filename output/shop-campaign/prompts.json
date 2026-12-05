@@ -1,0 +1,27 @@
+[
+  {
+    "key": "couple-run",
+    "model": "Weave: Nano Banana 2.1 (2K, 16:9), outfit reference assets/shop/unisex-white-tee-track-pants.jpg",
+    "scene": "Black Ghanaian couple jogging side by side on an Accra seaside promenade at sunrise; white tees, black track pants with white side stripes; no logos; subjects right, darker left for text."
+  },
+  {
+    "key": "couple-gym",
+    "model": "Weave: Nano Banana 2.1 (2K, 16:9), outfit references assets/shop/men-black-tank-shorts.jpg + women-black-tank-leggings-set.jpg",
+    "scene": "Partner medicine-ball workout in a dark industrial gym; he in black tank and black shorts with white side stripes, she in black cropped tank and black leggings with white piping; no logos."
+  },
+  {
+    "key": "basketball",
+    "model": "Figma generate_image: gpt-image-2.5-flare (text only, 1536x864)",
+    "scene": "Black Ghanaian man dribbling on an outdoor court in late-afternoon sun; heathered green fitted training tee, black shorts; no logos."
+  },
+  {
+    "key": "jump-rope",
+    "model": "Figma generate_image: gpt-image-2.5-flare (text only, 1536x864)",
+    "scene": "Black Ghanaian woman skipping rope on a rooftop at sunrise; navy cropped tank and navy leggings with white piping; no logos."
+  },
+  {
+    "key": "padel",
+    "model": "Figma generate_image: gpt-image-2.5-flare (text only, 1536x864)",
+    "scene": "Ghanaian woman playing padel under floodlights; white cropped tee with black-striped cuffs, white pleated skirt with black hem stripes; no logos."
+  }
+]
